@@ -207,6 +207,14 @@ Listo: entrar a `https://sie.et35.edu.ar` con la cuenta del paso 6.
 
 ## 9. Si el servidor es Windows
 
+**Instalación automática (recomendada):** en PowerShell como administrador, un solo comando instala y configura todo (Git, Node.js, MariaDB, Caddy, NSSM, base de datos, primer gestor, servicios, firewall y backup diario). Se puede volver a correr para actualizar.
+
+```powershell
+irm https://raw.githubusercontent.com/joaquinmuzzi/SIE/master/scripts/instalar-windows.ps1 -OutFile $env:TEMP\instalar-sie.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\instalar-sie.ps1
+```
+
+Deja el código en `C:\sie`, y la configuración, contraseñas (`credenciales.txt`), logs y backups en `C:\sie-datos`. Para hacerlo a mano:
+
 Los pasos son los mismos, cambiando las herramientas:
 
 - Instalar [Node.js LTS](https://nodejs.org) y [MariaDB](https://mariadb.org/download/) (o MySQL 8).
