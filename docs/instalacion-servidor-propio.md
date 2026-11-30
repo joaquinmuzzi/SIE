@@ -207,15 +207,35 @@ Listo: entrar a `https://sie.et35.edu.ar` con la cuenta del paso 6.
 
 ## 9. Si el servidor es Windows
 
-**Instalación automática (recomendada):** en PowerShell como administrador, un solo comando instala y configura todo (Git, Node.js, MariaDB, Caddy, NSSM, base de datos, primer gestor, servicios, firewall y backup diario). Se puede volver a correr para actualizar.
+### Instalación automática (recomendada)
 
-```powershell
-irm https://raw.githubusercontent.com/joaquinmuzzi/SIE/master/scripts/instalar-windows.ps1 -OutFile $env:TEMP\instalar-sie.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\instalar-sie.ps1
-```
+1. Instalar **MySQL Server 8** ([MySQL Installer](https://dev.mysql.com/downloads/installer/), opción "Server only") o **MariaDB** ([mariadb.org](https://mariadb.org/download/)) y anotar la clave de root. También **Git** ([git-scm.com](https://git-scm.com)).
+2. Descargar el sistema: `git clone https://github.com/joaquinmuzzi/SIE.git C:\sie`
+3. Doble clic en **`C:\sie\INSTALAR.bat`** y aceptar el permiso de administrador.
 
-Deja el código en `C:\sie`, y la configuración, contraseñas (`credenciales.txt`), logs y backups en `C:\sie-datos`. Para hacerlo a mano:
+El instalador (`instalador/instalar.ps1`):
 
-Los pasos son los mismos, cambiando las herramientas:
+- instala Node.js con winget si falta;
+- crea la base `sistema_informes` y el usuario `sie` con una clave aleatoria (pide la clave de root solo la primera vez), carga las tablas y escribe `backend\.env`;
+- compila la página; el backend la sirve en **http://localhost:8080** (no hace falta Caddy ni NSSM);
+- pide los datos del primer gestor si todavía no hay ninguno y muestra su contraseña temporal;
+- crea la tarea programada **"SIE - Sistema de Informes Escolares"**, que arranca el sistema al prender la PC (aunque nadie inicie sesión) y lo vuelve a levantar si se cae; evita que la PC se suspenda enchufada;
+- deja un acceso directo **"SIE - Informes Escolares"** en el escritorio.
+
+Se puede volver a correr cuando se quiera: lo que ya está hecho se saltea. Para **actualizar**: `cd C:\sie; git pull` y de nuevo `INSTALAR.bat`. Otro puerto: `INSTALAR.bat -Puerto 8090`.
+
+Útil después de instalar:
+
+| Qué | Cómo |
+|---|---|
+| Ver si está corriendo | `Get-ScheduledTask "SIE - Sistema de Informes Escolares"` (State: Running) |
+| Ver el log | `Get-Content C:\sie\logs\sie.log -Tail 30` |
+| Reiniciarlo | `Stop-ScheduledTask "SIE - Sistema de Informes Escolares"; Start-ScheduledTask "SIE - Sistema de Informes Escolares"` |
+| Sacar el arranque automático | `Unregister-ScheduledTask "SIE - Sistema de Informes Escolares" -Confirm:$false` |
+
+### Instalación a mano
+
+Los pasos son los mismos que en Linux, cambiando las herramientas:
 
 - Instalar [Node.js LTS](https://nodejs.org) y [MariaDB](https://mariadb.org/download/) (o MySQL 8).
 - Crear la base y el usuario con el cliente `mysql` (paso 3) y cargar `db\schema.sql` (paso 4).

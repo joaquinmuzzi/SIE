@@ -31,6 +31,16 @@ app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
 app.use('/api/cursos', require('./routes/cursoRoutes'));
 
+// Instalacion local (un solo servidor): el backend tambien sirve la pagina ya compilada.
+// FRONTEND_DIST es la carpeta frontend/dist; en Railway no se define y la pagina va por Netlify.
+if (process.env.FRONTEND_DIST) {
+  const path = require('path');
+  const dist = path.resolve(process.env.FRONTEND_DIST);
+  app.use(express.static(dist));
+  // La pagina maneja sus propias rutas (/login, /usuarios, ...): todo lo que no es /api devuelve index.html
+  app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(path.join(dist, 'index.html')));
+}
+
 app.get('/', (req, res) => {
   res.send('API del Sistema de Informes Escolares corriendo...');
 });
