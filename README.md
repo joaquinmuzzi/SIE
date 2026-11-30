@@ -174,6 +174,8 @@ node --test test/ciclo.test.js test/cuenta.test.js test/cursos.test.js
 - **Frontend (Netlify):** directorio base `frontend`, comando `npm run build`, carpeta publicada `frontend/dist`, variable `REACT_APP_API_URL` con la URL pública de la API.
 - **Backend (Railway):** directorio `backend`, comando `npm start`, variables `MYSQL_DATABASE` (URL de la base MySQL de Railway) y `JWT_SECRET`. Para el correo, `RESEND_API_KEY` y `MAIL_FROM` (Railway bloquea SMTP: se usa la API HTTPS de Resend). `CORS_ORIGIN`, `DESCARGO_DIAS_HABILES` y `CIERRE_DIAS` son opcionales. Las migraciones de la base se aplican solas al arrancar.
 
+- **Servidor propio de la escuela:** ver [docs/instalacion-servidor-propio.md](docs/instalacion-servidor-propio.md) (Linux o Windows, Nginx/Caddy, HTTPS, backups y creación del primer gestor con `node scripts/crear-gestor.js`).
+
 ## Documentación del proyecto
 
 En la carpeta compartida de Google Drive del proyecto:

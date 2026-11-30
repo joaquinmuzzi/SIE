@@ -1,6 +1,8 @@
 const mysql = require('mysql2/promise');
 
-const dbUrl = process.env.MYSQL_DATABASE;
+// MYSQL_DATABASE puede ser una URL completa (mysql://usuario:clave@host:puerto/base, como en Railway)
+// o solo el nombre de la base; en ese caso se usan MYSQL_HOST, MYSQL_PORT, MYSQL_USER y MYSQL_PASSWORD
+const dbUrl = /^mysqls?:\/\//i.test(process.env.MYSQL_DATABASE || '') ? process.env.MYSQL_DATABASE : null;
 
 const pool = mysql.createPool(
   dbUrl
